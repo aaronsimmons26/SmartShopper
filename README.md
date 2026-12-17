@@ -70,7 +70,7 @@ python seed_data.py   # optional: random prices for 50 products at 3 stores
 python run.py
 ```
 
-The API runs at `http://localhost:5000`. Run the tests with:
+The API runs at `http://localhost:5001` (not 5000, which macOS's AirPlay Receiver uses). Run the tests with:
 
 ```bash
 python -m unittest discover tests

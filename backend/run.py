@@ -153,4 +153,5 @@ def post_shopping_plan():
     return jsonify(plan)
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    # Port 5001, because macOS's AirPlay Receiver already uses port 5000
+    app.run(debug=True, port=5001)

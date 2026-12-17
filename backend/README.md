@@ -50,6 +50,8 @@ python seed_data.py   # optional: test data
 python run.py
 ```
 
+The API runs at `http://localhost:5001`.
+
 Run the tests:
 
 ```bash
