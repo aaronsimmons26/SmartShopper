@@ -79,7 +79,7 @@ def get_or_create_store(store_name):
     conn = get_connection()
     cursor = conn.cursor()
 
-    cursor.execute("SELECT id from stores WHERE name = ?", (store_name,))
+    cursor.execute("SELECT id FROM stores WHERE name = ? COLLATE NOCASE", (store_name,))
 
     query = cursor.fetchone()
 
@@ -103,8 +103,7 @@ def get_or_create_store(store_name):
 def get_or_create_product(product_name):
     conn = get_connection()
     cursor = conn.cursor()
-    new_id = 0
-    cursor.execute("SELECT id from products WHERE name = ?", (product_name,))
+    cursor.execute("SELECT id FROM products WHERE name = ? COLLATE NOCASE", (product_name,))
 
     query = cursor.fetchone()
 
@@ -114,16 +113,16 @@ def get_or_create_product(product_name):
         VALUES (?)
         """, (product_name,))
 
-        new_id = cursor.lastrowid
-
         conn.commit()
+        new_id = cursor.lastrowid
         conn.close()
-    else:
-        new_id = query['id']
 
+        return new_id
+
+    product_id = query['id']
     conn.close()
 
-    return new_id
+    return product_id
 
 
 def create_price(store_name, product_name, price):

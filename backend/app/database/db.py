@@ -41,5 +41,24 @@ def initialize_database():
         );
     """)
 
+    # Store and product names are unique, ignoring case ("milk" and "Milk" are the same product).
+    # Indexes are used instead of table constraints so they also apply to an existing database.
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_stores_name
+        ON stores(name COLLATE NOCASE);
+    """)
+
+    cursor.execute("""
+        CREATE UNIQUE INDEX IF NOT EXISTS idx_products_name
+        ON products(name COLLATE NOCASE);
+    """)
+
+    # A store can have several price reports for one product (crowdsourcing);
+    # the newest one is treated as the current price. This index speeds up that lookup.
+    cursor.execute("""
+        CREATE INDEX IF NOT EXISTS idx_prices_store_product
+        ON prices(store_id, product_id, last_updated);
+    """)
+
     conn.commit()
     conn.close()

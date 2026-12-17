@@ -1,5 +1,9 @@
+from app.database.db import initialize_database
 from app.services.prices import create_price
 import random
+
+# Make sure the tables exist, so seeding also works on a brand-new database
+initialize_database()
 
 products = [
     "Milk",
